@@ -110,6 +110,14 @@
       "pct_negative": 78.8
     }
   ],
+  "delay_4plus_impact": {
+    "late_orders_total": 7657,
+    "late_4plus_orders": 5022,
+    "late_4plus_share_of_late_orders_pct": 65.6,
+    "late_negatives_total": 4140,
+    "late_4plus_negatives": 3636,
+    "late_4plus_share_of_late_negatives_pct": 87.8
+  },
   "q1_growth": {
     "monthly": [
       {
@@ -654,16 +662,30 @@
   "independence_check": {
     "state_ontime_min": 4.148,
     "state_ontime_max": 4.396,
+    "state_ontime_min_2dp": 4.15,
+    "state_ontime_max_2dp": 4.4,
     "state_ontime_min_state": "BA",
     "state_ontime_max_state": "RN",
     "state_ontime_spread": 0.25,
+    "state_reliable_late_count": 22,
     "state_late_min_reliable": 1.94,
     "state_late_max_reliable": 3.2,
+    "state_gap_min_reliable": 1.1,
+    "state_gap_max_reliable": 2.4,
+    "state_gap_min_state": "TO",
+    "state_gap_max_state": "RN",
     "cat_ontime_min": 3.623,
     "cat_ontime_max": 4.602,
+    "cat_ontime_min_2dp": 3.62,
+    "cat_ontime_max_2dp": 4.6,
     "cat_ontime_min_cat": "office_furniture",
     "cat_ontime_max_cat": "books_general_interest",
-    "cat_ontime_spread": 0.98
+    "cat_ontime_spread": 0.98,
+    "cat_reliable_late_count": 33,
+    "cat_gap_min_reliable": 0.9,
+    "cat_gap_max_reliable": 2.3,
+    "cat_gap_min_cat": "construction_tools_lights",
+    "cat_gap_max_cat": "musical_instruments"
   },
   "q4_categories": {
     "category_count": 53,
@@ -778,21 +800,27 @@
         "sellers": 44,
         "items": 5941,
         "negative_share_pct": 10.56,
+        "negative_share_1dp": 10.6,
         "avg_late_pct": 16.05,
+        "avg_late_1dp": 16.0,
         "avg_score": 3.51
       },
       "mixed": {
         "sellers": 9,
         "items": 3969,
         "negative_share_pct": 6.12,
+        "negative_share_1dp": 6.1,
         "avg_late_pct": 9.09,
+        "avg_late_1dp": 9.1,
         "avg_score": 3.71
       },
       "quality fix": {
         "sellers": 25,
         "items": 3554,
         "negative_share_pct": 5.39,
+        "negative_share_1dp": 5.4,
         "avg_late_pct": 4.12,
+        "avg_late_1dp": 4.1,
         "avg_score": 3.65
       }
     },

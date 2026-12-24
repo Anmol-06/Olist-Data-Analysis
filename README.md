@@ -1,11 +1,28 @@
 # Olist Delivery Performance & Customer Review Analysis
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
-![pandas](https://img.shields.io/badge/pandas-data%20analysis-150458?logo=pandas&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.14%20tested-3776AB?logo=python&logoColor=white)
+![pandas](https://img.shields.io/badge/pandas-3.1.2-150458?logo=pandas&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/Code%20License-MIT-green.svg)
 ![Dataset: CC BY-NC-SA 4.0](https://img.shields.io/badge/Dataset-CC%20BY--NC--SA%204.0-lightgrey.svg)
 
-An end-to-end, reproducible analytics project investigating why customer review scores fluctuate across **Olist** (a Brazilian online marketplace with ~100k orders from 2016–2018). Built as a realistic operational investigation, the repo combines exploratory analysis in Jupyter, a reusable object-oriented pipeline (`OlistAnalyzer`), computed metrics (`reports/metrics.json`), 14 publication-quality charts, a polished PDF report, pytest tests, and a full learning cheat sheet (`documentation.md`).
+**Status:** Completed learning project (first Python data analysis project).
+
+An end-to-end, reproducible analytics project investigating why customer review scores fluctuate across **Olist** (a Brazilian online marketplace with ~100k orders from 2016–2018). Built as a realistic operational investigation, the repo combines exploratory analysis in Jupyter, a reusable object-oriented pipeline (`OlistAnalyzer`), computed metrics (`reports/metrics.json`), 14 publication-quality charts, a 16-page PDF report, pytest tests, and a full learning cheat sheet (`documentation.md`).
+
+### Table of Contents
+- [About This Project](#about-this-project)
+- [The Scenario](#the-scenario)
+- [Project Journey (7 Phases)](#project-journey-7-phases)
+- [Headline Findings](#headline-findings)
+- [Full Report](#full-report)
+- [Tech Stack & Skills Demonstrated](#tech-stack--skills-demonstrated)
+- [Repository Structure](#repository-structure)
+- [How to Run](#how-to-run)
+- [Reuse Next Quarter](#reuse-next-quarter)
+- [Testing Error Handling](#testing-error-handling)
+- [What I Learned](#what-i-learned)
+- [Limitations & Possible Next Steps](#limitations--possible-next-steps)
+- [Dataset Credit & Author](#dataset-credit--author)
 
 ---
 
@@ -41,11 +58,11 @@ I framed the work around a realistic manager email so every analysis step had a 
 
 *(Window: delivered orders, **Jan 2017 – Aug 2018**, unless noted. Partial months Sep–Dec 2016 and Sep–Oct 2018 are excluded from trends and windowed tables.)*
 
-- **Late deliveries hit reviews nearly 6x harder:** Across 95,809 delivered, reviewed orders (all dates, order-level), **54.1%** of late orders receive a negative review (1–2 stars, avg **2.56**) versus **9.2%** when on time (avg **4.29**) — a **1.73-point** gap.
-- **The damage cliff starts at 4+ days late:** Negative reviews jump from **19.1%** (1–3 days late) to **61.3%** (4–7 days late), then plateau near **78%** (8–14 days: **78.1%**, >14 days: **78.8%**).
+- **A late order is about 5.9x as likely to receive a negative review (54.1% vs. 9.2%):** Across 95,809 delivered, reviewed orders (all dates, order-level), late orders average **2.56** stars versus **4.29** when on time — a **1.73-point** gap.
+- **The damage cliff starts at 4+ days late:** Negative reviews jump from **19.1%** (1–3 days late) to **61.3%** (4–7 days late, avg **2.31**), then plateau near **78%** (8–14 days: **78.1%**, >14 days: **78.8%**). The **5,022** orders arriving 4+ days late (**65.6%** of late orders) hold **3,636 of 4,140** late negative reviews (**87.8%**).
 - **Lateness is intermittent, not steady:** Baseline months sit around 3–5% late (windowed overall: **8.13%**), spiking to **14.3%** in Nov 2017 (Black Friday volume surge) and **16.0% / 21.4%** in Feb–Mar 2018 (no volume spike; cause unknown), then rising again to **10.4%** in Aug 2018.
-- **States = logistics problem; categories = product/seller problem:** Across 24 reliable states (100+ orders), late % correlates strongly with review score (**r = −0.88**), led by AL (24.0%), MA (19.7%), PI (16.0%), CE (15.4%), and SE (15.4%). On-time scores are flat across states (**4.15–4.40**). Across 53 categories (100+ items), correlation is only **r = −0.11**, and on-time scores span **3.62** (`office_furniture`) to **4.60** (`books_general_interest`).
-- **Damage across sellers is widely spread:** The worst single seller (`7c67e144...`) causes only **2.45%** of all negatives. **78 problem sellers** (out of 455 with 50+ items) cause **22.1%** of negatives: **44 logistics-fix** (10.6%), **9 mixed** (6.1%, led by `7c67e144...` in `office_furniture`), and **25 quality-fix** (5.4%).
+- **States = logistics problem; categories = product/seller problem:** Across 24 reliable states (100+ orders), late % correlates strongly with review score (**r = −0.88**), led by AL (24.0%), MA (19.7%), PI (16.0%), CE (15.4%), and SE (15.4%). On-time scores are flat across states (**4.15–4.40** under `review_answer_timestamp`; RN = 4.396, vs. 4.393 under `review_creation_date`). Across 53 categories (100+ items), correlation is only **r = −0.11**, and on-time scores span **3.62** (`office_furniture`) to **4.60** (`books_general_interest`).
+- **Damage across sellers is widely spread:** The worst single seller (`7c67e144...`) causes only **2.45%** of all negatives. **78 problem sellers** (out of 455 with 50+ items) cause **22.1%** of negatives: **44 logistics-fix** (10.6%, avg late **16.0%**), **9 mixed** (6.1%, led by `7c67e144...` in `office_furniture`), and **25 quality-fix** (5.4%).
 
 | Late vs. On-Time Sentiment | Delay-Severity Cliff |
 | :---: | :---: |
@@ -59,10 +76,10 @@ I framed the work around a realistic manager email so every analysis step had a 
 
 ## Full Report
 
-Read the complete 18-page consulting-style report here:
+Read the complete 16-page consulting-style report here:
 **[Olist Delivery and Review Analysis Report (PDF)](reports/Olist_Delivery_and_Review_Analysis_Report.pdf)**
 
-Every figure in the PDF, this README, and `documentation.md` is computed by `OlistAnalyzer` and stored in [`reports/metrics.json`](reports/metrics.json).
+Every number in the PDF and the headline findings is computed by code and stored in [`reports/metrics.json`](reports/metrics.json). *(The doubts and answers in `documentation.md` are hand-written learning notes.)*
 
 ---
 
@@ -71,7 +88,7 @@ Every figure in the PDF, this README, and `documentation.md` is computed by `Oli
 - **Data & analysis:** Python, pandas (merges, named aggregations, `pivot_table`, MultiIndex, `cut`/`qcut`, `crosstab`, `Period`), NumPy (`np.select`, `np.polyfit`, vectorized calculations)
 - **Visualization:** Matplotlib, Seaborn, `adjustText` (color-blind-friendly palettes, twin axes, honest axes, annotations, heatmaps)
 - **Software engineering:** OOP (`OlistAnalyzer`), decorators (`@timer` with `functools.wraps`), structured `logging`, custom exceptions (`SchemaValidationError`, `DataLoadError`), set-based schema validation, parameterized methods, `pytest` unit/integration tests
-- **Reporting & reproducibility:** Automated metrics export (`reports/metrics.json`), 14 publication-ready PNG figures, and a styled 18-page PDF report included in `reports/`
+- **Reporting & reproducibility:** Automated metrics export (`reports/metrics.json`), 14 publication-ready PNG figures, and a styled 16-page PDF report included in `reports/`
 
 ---
 
@@ -91,16 +108,20 @@ Olist-Data-Analysis/
 ├── documentation.md                                # Complete learning cheat sheet & doubts log
 ├── requirements.txt                                # Pinned dependencies
 ├── LICENSE                                         # MIT (code) + CC BY-NC-SA 4.0 note (dataset)
+├── .gitignore                                      # Excludes venv, raw/output CSVs, caches, local scripts
+├── .gitattributes                                  # Line-ending normalization rules
 └── README.md
 ```
 
-*(Raw CSVs in `Brazilian E-Commerce Public Dataset by Olist/` and generated CSVs in `outputs/` are excluded from git via `.gitignore`.)*
+*(Raw CSVs in `Brazilian E-Commerce Public Dataset by Olist/` and generated CSVs in `outputs/` are excluded from git via `.gitignore`. Local report-builder scripts `build_report.py` and `pdf_builder.py` are also currently listed in `.gitignore` — see "How to Run" below.)*
 
 ---
 
 ## How to Run
 
 ### 1. Clone and set up a virtual environment
+
+*Tested on **Python 3.14.0**, **pandas 3.1.2**, and **NumPy 2.5.5**.*
 
 ```bash
 git clone https://github.com/Anmol-06/Olist-Data-Analysis.git
@@ -123,7 +144,7 @@ Download the **Brazilian E-Commerce Public Dataset by Olist** from Kaggle (`olis
 Brazilian E-Commerce Public Dataset by Olist/
 ```
 
-*(Alternatively, you can download it with `kagglehub`.)*
+*(Optional alternative: install `kagglehub` with `pip install kagglehub` and download via Python. `kagglehub` and `adjustText` are already pinned in `requirements.txt`.)*
 
 ### 3. Run the pipeline and tests
 
@@ -132,13 +153,13 @@ python main.py          # Runs OlistAnalyzer end-to-end, saves outputs/, and pri
 pytest                  # Runs validation, error-handling, shape, and is_late tests
 ```
 
-*(You can also open `olist-data-analysis.ipynb` to explore every chart, note, and analysis step interactively. The quick-run cell at the top executes `OlistAnalyzer` directly.)*
+*(If `build_report.py` and `pdf_builder.py` are present locally, `python build_report.py` regenerates `reports/metrics.json`, `reports/figures/*.png`, and `reports/Olist_Delivery_and_Review_Analysis_Report.pdf`. Both scripts are currently git-ignored in `.gitignore`. You can also open `olist-data-analysis.ipynb` to explore every chart, note, and analysis step interactively.)*
 
 ---
 
 ## Reuse Next Quarter
 
-Pass any folder containing updated Olist CSVs with the same schema:
+Pass any folder containing updated Olist CSVs with the same schema. **Call `.run()` first** (to load, clean, merge, and engineer features) before calling `state_report(...)` or any other analysis method:
 
 ```python
 from olist_analyzer import OlistAnalyzer
@@ -176,7 +197,7 @@ sellers = analyzer.seller_summary(min_items=50, low_late_cut=8.0, high_late_cut=
 - **Test independence, not just correlation:** Holding `is_late` fixed revealed that states hurt reviews through lateness while categories hurt reviews independently.
 - **Not every null is an error:** 23 `delivered` rows missing delivery dates were bugs; nulls on `canceled` or `shipped` orders were valid.
 - **Honest thresholds and charts matter:** A single 8% cut overstated logistics blame for sellers; adding an 8–10% "mixed" band gave a fairer diagnosis. Non-zero axes on bar charts exaggerate small drops, so line plots with stated spans were used instead.
-- **Full notes:** See [`documentation.md`](documentation.md) for the complete phase-by-phase notes, 40+ pandas/Python patterns, mistakes log, and Q&A table.
+- **Full notes:** See [`documentation.md`](documentation.md) for the complete phase-by-phase notes, 50+ pandas/Python patterns, mistakes log, and Q&A table.
 
 ---
 

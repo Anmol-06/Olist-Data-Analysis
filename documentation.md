@@ -1,6 +1,6 @@
 # Olist Data Analysis — Complete Learning Cheat Sheet & Reference (`documentation.md`)
 
-> A simple, honest, practical reference built directly from my notebook notes (`olist-data-analysis.ipynb`), real mistakes, real doubts, and the refactored `OlistAnalyzer` pipeline. Every number matches [`reports/metrics.json`](reports/metrics.json).
+> A simple, honest, practical reference built directly from my notebook notes (`olist-data-analysis.ipynb`), real mistakes, real doubts, and the refactored `OlistAnalyzer` pipeline. Every reported finding matches [`reports/metrics.json`](reports/metrics.json).
 
 ---
 
@@ -63,22 +63,22 @@ Use this guide in two ways:
 
 ### Phase 4: Exploratory Analysis (9 Manager Questions + Independence Check)
 - **Core result (all dates, delivered, reviewed, order-level, `n = 95,809`):** On-time `88,149` orders avg **4.29** (**9.2%** negative) vs. late `7,660` orders avg **2.56** (**54.1%** negative). Gap **1.73 pts** (~**5.9x** negative risk).
-- **Delay severity (windowed, `n = 95,545`):** Non-linear cliff — `1–3d` late: 19.1% neg → `4–7d` late: **61.3%** neg → `8–14d`: 78.1% → `>14d`: 78.8%.
+- **Delay severity (windowed, `n = 95,545`):** Non-linear cliff — `1–3d` late: 19.1% neg → `4–7d` late: **61.3%** neg (avg **2.31**) → `8–14d`: **78.1%** → `>14d`: **78.8%**. The **5,022** orders arriving 4+ days late (**65.6%** of late orders) account for **3,636 of 4,140** late negative reviews (**87.8%**).
 - **Q1 Growth:** Delivered orders grew **9.5x** (748 in Jan 2017 → 7,069 in Jan 2018), Black Friday spike 7,288 / R$ 1.15M, 2018 plateau ~6,597/mo. Revenue per order flat (R$ 146–170) → volume-driven.
 - **Q2 Late rate over time:** Normal 3–5%; Nov 2017 **14.3%** (volume); Feb–Mar 2018 **16.0% / 21.4%** (no volume spike; cause unknown); Jun 2018 **1.4%**; Aug 2018 **10.4%**.
 - **Q3/Q5 States (`min_orders=100`, 24 states):** Worst late %: AL 24.0, MA 19.7, PI 16.0, CE 15.4, SE 15.4. Slowest raw speed: RR 29.9d (n=40), AP 27.2d (n=67), AM 26.4d (n=145). SP: 8.7d, 5.9% late. Correlation **r = −0.88**, slope **−0.022**.
 - **Q4 Categories (`min_items=100`, 53 categories):** Correlation **r = −0.11**. Worst: `office_furniture` (3.52, 25.3% neg, 8.9% late, 1,649 items). Best: `books_general_interest` (4.51), `books_technical` (4.39), `food_drink` (4.36), `luggage_accessories` (4.35).
-- **Q6 Independence check:** Holding `is_late` fixed — state on-time scores are flat (**4.15–4.40** → lateness effect); category on-time scores spread **3.62–4.60** (→ product/seller effect).
-- **Q7 Freight:** Quintiles dip only ~**0.12 pts** on-time (`4.27 → 4.15`) and ~**0.13 pts** late (`2.60 → 2.47`), starting above ratio ~**0.28** (~14x weaker than lateness).
-- **Q8 Sellers (`min_items=50`, 455 sellers):** Damage is spread widely (worst seller `7c67e144...` = **2.45%**; top 21 = 25%). **78 problem sellers** = **22.1%** of negatives: 44 logistics-fix (10.6%, avg late 16.0%), 9 mixed (6.1%, avg late 9.1%), 25 quality-fix (5.4%, avg late 4.1%).
-- **Q9 Payments:** Credit card **75.9%**, boleto **19.9%**, voucher **2.7%**, debit **1.5%** (first method only). Mean max installments by order-value quintile: all methods `1.57 → 4.72`, credit card only `1.81 → 5.59`.
-- **Q10 Timing (`n = 96,188`):** Mon 15,660 > Tue 15,448 > Wed 15,039; Sat lowest (10,511). Hours plateau 10:00–22:00 (peaks 16:00 = 6,458, 14:00 = 6,367, 11:00 = 6,366); quietest 03:00–05:00 (<300/hr).
+- **Independence check (holding lateness fixed):** State on-time scores are flat (**4.15–4.40** under `review_answer_timestamp`; RN is `4.396`, vs `4.393` under `review_creation_date` → lateness effect; late penalty typically 1.5–2.0 pts, range **1.1–2.4** across 22 states with 30+ late orders). Category on-time scores spread **3.62–4.60** (→ product/seller effect; late penalty roughly **0.9–2.3** across 33 categories with 30+ late items).
+- **Q6 Freight:** Quintiles dip only ~**0.12 pts** on-time (`4.27 → 4.15`) and ~**0.13 pts** late (`2.60 → 2.47`), starting above ratio ~**0.28** (~14x weaker than lateness).
+- **Q7 Payments:** Credit card **75.9%**, boleto **19.9%**, voucher **2.7%**, debit **1.5%** (first method only). Mean max installments by order-value quintile: all methods `1.57 → 4.72`, credit card only `1.81 → 5.59`.
+- **Q8 Sellers (`min_items=50`, 455 sellers):** Damage is spread widely (worst seller `7c67e144...` = **2.45%**; top 21 = 25%). **78 problem sellers** = **22.1%** of negatives: 44 logistics-fix (10.6%, avg late **16.0%**), 9 mixed (6.1%, avg late 9.1%), 25 quality-fix (5.4%, avg late 4.1%). In `office_furniture` only, `7c67e144...` holds 1,217 of 1,649 items (73.8% overall; 80.3% of the 1,516 items from sellers with 20+ items).
+- **Q9 Timing (`n = 96,188`):** Mon 15,660 > Tue 15,448 > Wed 15,039; Sat lowest (10,511). Hours plateau 10:00–22:00 (peaks 16:00 = 6,458, 14:00 = 6,367, 11:00 = 6,366); overnight **03:00–05:00** each see fewer than 300 orders (259, 200, 182).
 - **Delivery-time distribution:** Mean **12.54 days**, median **10.21 days**, **4.68%** > 30 days, max **209.6 days**.
 
 ### Phase 5–7: Visualization, Refactor & Report
 - Built 14 consistent charts (color-blind-friendly palette, honest axes, source notes, `adjustText` for scatter labels), saved in `reports/figures/`.
 - Refactored analysis methods onto `OlistAnalyzer` with defaults (`date_from`, `date_to`, `min_orders`, etc.) and docstrings.
-- Compiled the polished 18-page PDF report (`reports/Olist_Delivery_and_Review_Analysis_Report.pdf`) and automated checks in `tests/test_pipeline.py` (pytest).
+- Compiled the polished 16-page PDF report (`reports/Olist_Delivery_and_Review_Analysis_Report.pdf`) and automated checks in `tests/test_pipeline.py` (pytest).
 
 ---
 
@@ -106,7 +106,7 @@ Use this guide in two ways:
 
 ---
 
-## 4. Cheat Sheet: 45+ Patterns Used in This Project
+## 4. Cheat Sheet: 50+ Patterns Used in This Project
 
 ### Loading & Inspecting (1–6)
 1. Load CSV: `df = pd.read_csv(path)`
@@ -158,7 +158,7 @@ Use this guide in two ways:
 37. Largest outlier residuals: `df.reindex(df["residual"].abs().nlargest(8).index)`
 38. Pareto cumulative share: `df.sort_values("neg_count", ascending=False)["neg_share"].cumsum()`
 
-### Plotting (39–44)
+### Plotting (39–45)
 39. Stacked shared-axis subplots: `fig, (ax1, ax2) = plt.subplots(2, 1, sharex=True)`
 40. Currency formatter: `mticker.FuncFormatter(lambda v, _: f"R$ {v/1e6:.2f}M")`
 41. Twin axis: `ax2 = ax1.twinx()`
@@ -167,7 +167,7 @@ Use this guide in two ways:
 44. Weekday × hour heatmap: `pd.crosstab(day, hour).reindex(index=week_order, columns=range(24), fill_value=0)` → `sns.heatmap(cmap="YlOrRd")`
 45. Fixed-width histogram bins: `bins=np.arange(0, 61, 1)`
 
-### Python & OOP Engineering (46–50)
+### Python & OOP Engineering (46–51)
 46. Set-based schema validation: `missing = EXPECTED_COLUMNS[name] - set(df.columns)`
 47. Custom exception: `class DataLoadError(Exception): pass`
 48. Decorator preserving metadata: `@functools.wraps(func)` inside `def timer(func):`
@@ -229,22 +229,24 @@ Use this guide in two ways:
 | Average of state averages vs overall rate? | Tiny states (RR: 40 orders) would weigh the same as SP (40,393 orders). Always compute overall benchmarks from the underlying order-level table. |
 | Correlation vs causation? | Correlation (`r = -0.88`) proves association, not cause. Combine it with order-level comparison and an independence check, and state caveats honestly. |
 | Why `np.polyfit`, slope, residuals, and outlier-only labels? | Fit a line (`slope, intercept`), subtract predicted from actual (`residual`), and label only top outliers (`nlargest(8)`) so 53 dots remain readable. |
-| Why `pivot_table` split by `is_late`? | **Controlling for a variable**: hold lateness fixed and read the **on-time column first**. If it's flat (states: 4.15–4.40), lateness drives the gap. If it varies (categories: 3.62–4.60), something else does. |
+| Why `pivot_table` split by `is_late`? | **Controlling for a variable**: hold lateness fixed and read the **on-time column first**. If it's flat (states: 4.15–4.40, late penalty typically 1.5–2.0 pts, range 1.1–2.4 across 22 states with 30+ late orders), lateness drives the gap. If it varies (categories: 3.62–4.60, range 0.9–2.3 across 33 categories with 30+ late items), something else does. |
 | Why MultiIndex columns from `aggfunc=['mean','count']`? | Pandas creates tuple columns like `('mean', False)` and `('count', True)`. Select them with tuples. |
 | Pareto `cumsum()` mistakes? | Sort **descending** first! And if you filter to 50+ item sellers *after* computing shares on the full denominator, `cumsum` stops at `78.8%` because small sellers (<50 items) hold the other `21.2%`. |
 | Why compare `negative_share` to `item_share` on the same denominator? | Huge sellers naturally accumulate more negatives. `diff = negative_share - item_share > 0` spots sellers who are *disproportionately* bad, not just big. |
 | Why 8% and 10% late thresholds (with a "mixed" band)? | 8% comes from the `8.13%` platform rate; 10% adds a buffer so borderline sellers (like `7c67e144...` at `9.5%` late, `29.3%` neg.) aren't blindly labeled "logistics fix." Always disclose judgment calls! |
 | `qcut` vs `cut`? | `qcut` = equal *counts* (quintiles, great for skewed money/freight data). `cut` = fixed *boundaries* (great for meaningful brackets like `1–3`, `4–7`, `8–14` days late). |
 | Why `observed=` and `.copy()`? | Silences pandas warnings when grouping categorical bins and when assigning columns onto filtered slices. |
-| Truncated bar axes vs line plots? | Bar height represents total magnitude, so starting above 0 exaggerates drops. Line plots with markers can use non-zero axes when labeled clearly (and matched in span across panels!). |
+| Truncated bar axes vs line plots, `FuncFormatter`, and `twinx()`? | Bar height implies total magnitude, so starting above 0 exaggerates drops — keep bar charts zero-based. Line plots with markers may use non-zero axes when labeled clearly (and matched in span across panels). Use `FuncFormatter` for clean currency labels (e.g., `R$ 1.2M`) and `twinx()` only when two metrics on different scales share one x-axis (like score 1–5 and % negative 0–100). |
 
 ### Python Engineering
 
 | Doubt | Answer & Intuition |
 |---|---|
 | What are `__init__` and `self`? | `__init__` sets up a new instance's state (`data_folder`, `tables`, `master`). `self` is that specific instance passed into every method. |
-| Why constants at the top? | `FILES`, `DATE_COLUMNS`, `EXPECTED_COLUMNS` change rarely and shouldn't be buried inside methods. Dates/thresholds that vary per run belong as method parameters with defaults! |
-| How does `@timer` work line by line? | `@timer` means `load = timer(load)`. `wrapper(*args, **kwargs)` accepts any signature, records `time.perf_counter()`, runs `func` inside `try`, and logs elapsed time in `finally` even if an error is raised. `@functools.wraps(func)` preserves `func.__name__` and docstring. |
+| Project layout: where do `main.py`, `olist_analyzer.py`, `venv`, `requirements.txt`, and `.gitignore` belong? | Keep `olist_analyzer.py` and `main.py` at the repo root so imports are clean and anyone can run `python main.py`. Keep raw CSVs in a separate data folder (**code/data separation**), use `venv` locally (never commit it!), pin packages in `requirements.txt`, and exclude `venv/`, `__pycache__/`, `outputs/`, `test_data/`, `.pytest_cache/`, and large CSVs in `.gitignore`. Always pass the data folder as a parameter so the class works on next quarter's folder too. |
+| What should I hardcode vs. leave as a parameter (and what is the "lean plan")? | **Top-level constants** are fine for things that define the schema (`FILES`, `EXPECTED_COLUMNS`, `DATE_COLUMNS`, default thresholds). **Never hardcode** machine-specific folder paths or dataset counts like `99,418`. Under the **lean plan**, the class owns the reusable pipeline plus core analysis methods, while exploratory charts stay in the notebook (or report script). |
+| Can notebook code be reused directly inside the class? | Not copy-pasted blindly — clean it first! Strip exploratory `.head()` / `print()` cells, replace global variable names with `self.tables[...]`, parameterize date windows/thresholds, add logging and guards, and keep one responsibility per method. |
+| How does `@timer` work line by line? | `@timer` is shorthand for `load = timer(load)`. `def wrapper(*args, **kwargs):` accepts any function signature (crucial because a method like `load(self)` passes `self` through `args` — without `*args, **kwargs`, Python raises `TypeError: wrapper() takes 0 positional arguments`). Inside `wrapper`, `start = time.perf_counter()`, `try: return func(*args, **kwargs)`, and `finally:` logs the elapsed seconds even if `func` crashes. `@functools.wraps(func)` preserves `func.__name__` and docstring. |
 | `logging` vs `print`? | `logging` gives timestamps, severity (`INFO`/`ERROR`), and configurability. Bug avoided: never pass more args than `%s` placeholders. |
 | Custom exceptions & collecting errors? | `SchemaValidationError` / `DataLoadError` name domain failures clearly. Catch `(FileNotFoundError, EmptyDataError, ParserError)`, collect *all* errors in a list, clear `self.tables`, then raise once so the user fixes everything in one pass. Test failure paths with `test_data/` and `pytest` temp dirs! |
 | Set subtraction & truthiness? | `missing = expected - set(df.columns)` finds missing columns in one line. Non-empty sets are truthy (`if missing:`), empty sets are falsy. |
@@ -269,6 +271,16 @@ Use this guide in two ways:
 12. **Truncated bar chart y-axis for freight** → exaggerated a 0.12-pt dip → switched to matched-span line plots.
 13. **Extra arguments in `logging.info(...)`** → matched placeholder count strictly.
 14. **Histogram `bins=50` over 0–210 days** → wide ugly bars → used `bins=np.arange(0, 61, 1)` and stated the 60-day cap and 209.6-day max.
+15. **Filtering FOR bad rows instead of removing them** → `orders = orders[bad]` left shape `(23, 8)` instead of `(99418, 8)` → invert with `~bad`.
+16. **Using `orders[-bad]` instead of `orders[~bad]`** → `-` is arithmetic minus, not boolean NOT (deprecated/broken in pandas) → use `~`.
+17. **Missing parentheses with `&` / `|`** → `'delivered' & ...` raised a precedence error → wrap every condition in `(...)`.
+18. **Overwriting `df` / `payments` while exploring** → lost columns needed later → assign exploratory slices to new variables.
+19. **`reset_index(drop=True)` before dropping by original index** → misaligned indexes → filter with boolean mask or drop before resetting.
+20. **Typos `set_xlable` / `set_ylable`** → `AttributeError` → spell `set_xlabel` / `set_ylabel`.
+21. **Wrong x-axis label after swapping crosstab orientation** → double-check which dimension sits on rows vs columns.
+22. **Overall benchmark taken from row-level `merged_table`** → diluted by non-delivered rows and multi-item orders → compute from delivered, deduped, windowed orders (`8.13%`).
+23. **Wrong crosstab `normalize` orientation** → always ask "what should add up to 100%?" (`index` for rows, `columns` for columns).
+24. **Category scatter reusing stale `x` / `slope` / `intercept` from state scatter** → recompute fit variables immediately before plotting each chart.
 
 ---
 
