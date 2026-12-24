@@ -1,0 +1,1065 @@
+{
+  "meta": {
+    "analysis_window": "2017-01 to 2018-08",
+    "generated_date": "2026-12-25",
+    "author": "Anmol Kumar Gorain",
+    "dataset": "Brazilian E-Commerce Public Dataset by Olist (Kaggle)"
+  },
+  "pipeline_shapes": {
+    "orders_raw": 99441,
+    "orders_clean": 99418,
+    "orders_dropped_missing_dates": 23,
+    "reviews_raw": 99224,
+    "reviews_clean": 98673,
+    "products_clean": 32951,
+    "payments_raw": 103886,
+    "payments_clean": 99440,
+    "customers": 99441,
+    "items": 112650,
+    "sellers": 3095,
+    "geolocation_raw": 1000163,
+    "translation": 71,
+    "master_rows": 113401,
+    "master_cols_before_features": 36,
+    "master_cols_after_features": 45,
+    "unique_orders": 99418,
+    "delivered_row_late_rate_pct": 7.9085
+  },
+  "data_notes": {
+    "orders_without_review": 768,
+    "item_rows_without_review": 961,
+    "delivered_orders_without_payment": 1,
+    "unknown_category_item_rows": 1602,
+    "rows_without_item_price": 775,
+    "geolocation_exact_duplicates": 261831,
+    "review_creation_vs_answer_diff_orders": 33
+  },
+  "overall_rates_comparison": {
+    "all_item_rows_pct": 7.68,
+    "delivered_item_rows_pct": 7.91,
+    "delivered_orders_all_dates_pct": 8.11,
+    "delivered_orders_windowed_pct": 8.13
+  },
+  "core_finding": {
+    "total_orders_all_dates": 95809,
+    "on_time_orders": 88149,
+    "on_time_avg_score": 4.29,
+    "on_time_pct_negative": 9.2,
+    "late_orders": 7660,
+    "late_avg_score": 2.56,
+    "late_pct_negative": 54.1,
+    "score_gap": 1.73,
+    "negative_risk_multiplier": 5.86,
+    "windowed_delivered_orders": 96188,
+    "windowed_reviewed_orders": 95545,
+    "windowed_reviewed_items": 109033,
+    "windowed_late_rate_pct": 8.13,
+    "sentiment_pct": {
+      "on_time": {
+        "negative": 9.2,
+        "neutral": 8.0,
+        "positive": 82.8
+      },
+      "late": {
+        "negative": 54.1,
+        "neutral": 11.4,
+        "positive": 34.5
+      }
+    }
+  },
+  "delivery_time": {
+    "orders": 96188,
+    "mean": 12.54,
+    "median": 10.21,
+    "std": 9.53,
+    "p90": 23.06,
+    "p95": 29.21,
+    "pct_over_30_days": 4.68,
+    "max": 209.63,
+    "min": 0.53
+  },
+  "delay_severity": [
+    {
+      "bracket": "On-time / early",
+      "orders": 87888,
+      "avg_score": 4.29,
+      "pct_negative": 9.2
+    },
+    {
+      "bracket": "1 to 3 days late",
+      "orders": 2635,
+      "avg_score": 3.77,
+      "pct_negative": 19.1
+    },
+    {
+      "bracket": "4 to 7 days late",
+      "orders": 1772,
+      "avg_score": 2.31,
+      "pct_negative": 61.3
+    },
+    {
+      "bracket": "8 to 14 days late",
+      "orders": 1748,
+      "avg_score": 1.74,
+      "pct_negative": 78.1
+    },
+    {
+      "bracket": "Over 14 days late",
+      "orders": 1502,
+      "avg_score": 1.71,
+      "pct_negative": 78.8
+    }
+  ],
+  "q1_growth": {
+    "monthly": [
+      {
+        "month": "2017-01",
+        "orders": 748,
+        "revenue": 127367.44,
+        "revenue_per_order": 170.28
+      },
+      {
+        "month": "2017-02",
+        "orders": 1641,
+        "revenue": 269399.65,
+        "revenue_per_order": 164.17
+      },
+      {
+        "month": "2017-03",
+        "orders": 2546,
+        "revenue": 414330.95,
+        "revenue_per_order": 162.74
+      },
+      {
+        "month": "2017-04",
+        "orders": 2303,
+        "revenue": 390812.4,
+        "revenue_per_order": 169.7
+      },
+      {
+        "month": "2017-05",
+        "orders": 3545,
+        "revenue": 566657.4,
+        "revenue_per_order": 159.85
+      },
+      {
+        "month": "2017-06",
+        "orders": 3135,
+        "revenue": 490050.37,
+        "revenue_per_order": 156.32
+      },
+      {
+        "month": "2017-07",
+        "orders": 3872,
+        "revenue": 566299.08,
+        "revenue_per_order": 146.25
+      },
+      {
+        "month": "2017-08",
+        "orders": 4193,
+        "revenue": 645832.36,
+        "revenue_per_order": 154.03
+      },
+      {
+        "month": "2017-09",
+        "orders": 4149,
+        "revenue": 700883.51,
+        "revenue_per_order": 168.93
+      },
+      {
+        "month": "2017-10",
+        "orders": 4478,
+        "revenue": 751117.01,
+        "revenue_per_order": 167.73
+      },
+      {
+        "month": "2017-11",
+        "orders": 7288,
+        "revenue": 1153229.37,
+        "revenue_per_order": 158.24
+      },
+      {
+        "month": "2017-12",
+        "orders": 5513,
+        "revenue": 843078.29,
+        "revenue_per_order": 152.93
+      },
+      {
+        "month": "2018-01",
+        "orders": 7069,
+        "revenue": 1077887.46,
+        "revenue_per_order": 152.48
+      },
+      {
+        "month": "2018-02",
+        "orders": 6555,
+        "revenue": 966168.41,
+        "revenue_per_order": 147.39
+      },
+      {
+        "month": "2018-03",
+        "orders": 7003,
+        "revenue": 1120598.24,
+        "revenue_per_order": 160.02
+      },
+      {
+        "month": "2018-04",
+        "orders": 6798,
+        "revenue": 1132878.93,
+        "revenue_per_order": 166.65
+      },
+      {
+        "month": "2018-05",
+        "orders": 6749,
+        "revenue": 1128774.52,
+        "revenue_per_order": 167.25
+      },
+      {
+        "month": "2018-06",
+        "orders": 6096,
+        "revenue": 1011448.96,
+        "revenue_per_order": 165.92
+      },
+      {
+        "month": "2018-07",
+        "orders": 6156,
+        "revenue": 1027286.52,
+        "revenue_per_order": 166.88
+      },
+      {
+        "month": "2018-08",
+        "orders": 6351,
+        "revenue": 985491.64,
+        "revenue_per_order": 155.17
+      }
+    ],
+    "orders_2017_01": 748,
+    "orders_2017_10": 4478,
+    "orders_2017_11": 7288,
+    "revenue_2017_11": 1153229.37,
+    "nov_vs_oct_pct": 62.8,
+    "orders_2017_12": 5513,
+    "orders_2018_01": 7069,
+    "growth_ratio_jan17_to_jan18": 9.5,
+    "avg_monthly_orders_2018": 6597.0,
+    "avg_monthly_revenue_2018": 1056316.83,
+    "min_rev_per_order": 146.25,
+    "max_rev_per_order": 170.28,
+    "total_windowed_revenue": 15369592.51
+  },
+  "q2_late_over_time": {
+    "monthly": [
+      {
+        "month": "2017-01",
+        "orders": 748,
+        "late_orders": 23,
+        "late_pct": 3.07
+      },
+      {
+        "month": "2017-02",
+        "orders": 1641,
+        "late_orders": 53,
+        "late_pct": 3.23
+      },
+      {
+        "month": "2017-03",
+        "orders": 2546,
+        "late_orders": 142,
+        "late_pct": 5.58
+      },
+      {
+        "month": "2017-04",
+        "orders": 2303,
+        "late_orders": 181,
+        "late_pct": 7.86
+      },
+      {
+        "month": "2017-05",
+        "orders": 3545,
+        "late_orders": 128,
+        "late_pct": 3.61
+      },
+      {
+        "month": "2017-06",
+        "orders": 3135,
+        "late_orders": 121,
+        "late_pct": 3.86
+      },
+      {
+        "month": "2017-07",
+        "orders": 3872,
+        "late_orders": 133,
+        "late_pct": 3.43
+      },
+      {
+        "month": "2017-08",
+        "orders": 4193,
+        "late_orders": 139,
+        "late_pct": 3.32
+      },
+      {
+        "month": "2017-09",
+        "orders": 4149,
+        "late_orders": 215,
+        "late_pct": 5.18
+      },
+      {
+        "month": "2017-10",
+        "orders": 4478,
+        "late_orders": 237,
+        "late_pct": 5.29
+      },
+      {
+        "month": "2017-11",
+        "orders": 7288,
+        "late_orders": 1043,
+        "late_pct": 14.31
+      },
+      {
+        "month": "2017-12",
+        "orders": 5513,
+        "late_orders": 462,
+        "late_pct": 8.38
+      },
+      {
+        "month": "2018-01",
+        "orders": 7069,
+        "late_orders": 464,
+        "late_pct": 6.56
+      },
+      {
+        "month": "2018-02",
+        "orders": 6555,
+        "late_orders": 1048,
+        "late_pct": 15.99
+      },
+      {
+        "month": "2018-03",
+        "orders": 7003,
+        "late_orders": 1496,
+        "late_pct": 21.36
+      },
+      {
+        "month": "2018-04",
+        "orders": 6798,
+        "late_orders": 361,
+        "late_pct": 5.31
+      },
+      {
+        "month": "2018-05",
+        "orders": 6749,
+        "late_orders": 556,
+        "late_pct": 8.24
+      },
+      {
+        "month": "2018-06",
+        "orders": 6096,
+        "late_orders": 83,
+        "late_pct": 1.36
+      },
+      {
+        "month": "2018-07",
+        "orders": 6156,
+        "late_orders": 276,
+        "late_pct": 4.48
+      },
+      {
+        "month": "2018-08",
+        "orders": 6351,
+        "late_orders": 660,
+        "late_pct": 10.39
+      }
+    ],
+    "nov_2017_pct": 14.3,
+    "feb_2018_pct": 16.0,
+    "mar_2018_pct": 21.4,
+    "apr_2018_pct": 5.3,
+    "jun_2018_pct": 1.4,
+    "aug_2018_pct": 10.4
+  },
+  "q5_states": {
+    "reliable_state_count": 24,
+    "corr_late_vs_score": -0.8777,
+    "corr_late_vs_score_2dp": -0.88,
+    "slope": -0.0222,
+    "intercept": 4.3178,
+    "states": [
+      {
+        "state": "AL",
+        "orders": 396,
+        "late_pct": 23.99,
+        "avg_delivery_days": 24.52,
+        "avg_score": 3.85,
+        "pct_negative": 21.37,
+        "residual": 0.062
+      },
+      {
+        "state": "MA",
+        "orders": 712,
+        "late_pct": 19.66,
+        "avg_delivery_days": 21.55,
+        "avg_score": 3.83,
+        "pct_negative": 20.06,
+        "residual": -0.052
+      },
+      {
+        "state": "PI",
+        "orders": 475,
+        "late_pct": 16.0,
+        "avg_delivery_days": 19.44,
+        "avg_score": 3.99,
+        "pct_negative": 16.17,
+        "residual": 0.031
+      },
+      {
+        "state": "CE",
+        "orders": 1272,
+        "late_pct": 15.41,
+        "avg_delivery_days": 21.24,
+        "avg_score": 3.94,
+        "pct_negative": 17.22,
+        "residual": -0.037
+      },
+      {
+        "state": "SE",
+        "orders": 332,
+        "late_pct": 15.36,
+        "avg_delivery_days": 21.44,
+        "avg_score": 3.9,
+        "pct_negative": 19.03,
+        "residual": -0.076
+      },
+      {
+        "state": "BA",
+        "orders": 3253,
+        "late_pct": 14.05,
+        "avg_delivery_days": 19.33,
+        "avg_score": 3.93,
+        "pct_negative": 17.02,
+        "residual": -0.076
+      },
+      {
+        "state": "RJ",
+        "orders": 12308,
+        "late_pct": 13.52,
+        "avg_delivery_days": 15.3,
+        "avg_score": 3.97,
+        "pct_negative": 18.33,
+        "residual": -0.052
+      },
+      {
+        "state": "TO",
+        "orders": 274,
+        "late_pct": 12.77,
+        "avg_delivery_days": 17.66,
+        "avg_score": 4.15,
+        "pct_negative": 12.09,
+        "residual": 0.12
+      },
+      {
+        "state": "PA",
+        "orders": 942,
+        "late_pct": 12.42,
+        "avg_delivery_days": 23.76,
+        "avg_score": 3.91,
+        "pct_negative": 17.98,
+        "residual": -0.129
+      },
+      {
+        "state": "ES",
+        "orders": 1992,
+        "late_pct": 12.25,
+        "avg_delivery_days": 15.78,
+        "avg_score": 4.08,
+        "pct_negative": 13.84,
+        "residual": 0.033
+      },
+      {
+        "state": "MS",
+        "orders": 701,
+        "late_pct": 11.55,
+        "avg_delivery_days": 15.62,
+        "avg_score": 4.16,
+        "pct_negative": 13.3,
+        "residual": 0.1
+      },
+      {
+        "state": "PB",
+        "orders": 516,
+        "late_pct": 11.05,
+        "avg_delivery_days": 20.39,
+        "avg_score": 4.07,
+        "pct_negative": 14.87,
+        "residual": 0.002
+      },
+      {
+        "state": "RN",
+        "orders": 470,
+        "late_pct": 10.85,
+        "avg_delivery_days": 19.21,
+        "avg_score": 4.14,
+        "pct_negative": 13.06,
+        "residual": 0.067
+      },
+      {
+        "state": "PE",
+        "orders": 1587,
+        "late_pct": 10.84,
+        "avg_delivery_days": 18.45,
+        "avg_score": 4.08,
+        "pct_negative": 14.81,
+        "residual": 0.005
+      },
+      {
+        "state": "SC",
+        "orders": 3537,
+        "late_pct": 9.78,
+        "avg_delivery_days": 14.95,
+        "avg_score": 4.13,
+        "pct_negative": 12.96,
+        "residual": 0.034
+      },
+      {
+        "state": "GO",
+        "orders": 1950,
+        "late_pct": 8.21,
+        "avg_delivery_days": 15.61,
+        "avg_score": 4.1,
+        "pct_negative": 13.2,
+        "residual": -0.032
+      },
+      {
+        "state": "RS",
+        "orders": 5325,
+        "late_pct": 7.17,
+        "avg_delivery_days": 15.29,
+        "avg_score": 4.19,
+        "pct_negative": 11.93,
+        "residual": 0.027
+      },
+      {
+        "state": "DF",
+        "orders": 2074,
+        "late_pct": 7.09,
+        "avg_delivery_days": 12.94,
+        "avg_score": 4.13,
+        "pct_negative": 13.18,
+        "residual": -0.026
+      },
+      {
+        "state": "MT",
+        "orders": 885,
+        "late_pct": 6.78,
+        "avg_delivery_days": 18.07,
+        "avg_score": 4.14,
+        "pct_negative": 12.76,
+        "residual": -0.023
+      },
+      {
+        "state": "SP",
+        "orders": 40393,
+        "late_pct": 5.9,
+        "avg_delivery_days": 8.74,
+        "avg_score": 4.25,
+        "pct_negative": 10.67,
+        "residual": 0.06
+      },
+      {
+        "state": "MG",
+        "orders": 11316,
+        "late_pct": 5.63,
+        "avg_delivery_days": 11.98,
+        "avg_score": 4.19,
+        "pct_negative": 11.71,
+        "residual": 0.001
+      },
+      {
+        "state": "PR",
+        "orders": 4903,
+        "late_pct": 5.02,
+        "avg_delivery_days": 11.97,
+        "avg_score": 4.24,
+        "pct_negative": 10.86,
+        "residual": 0.035
+      },
+      {
+        "state": "AM",
+        "orders": 145,
+        "late_pct": 4.14,
+        "avg_delivery_days": 26.43,
+        "avg_score": 4.24,
+        "pct_negative": 13.19,
+        "residual": 0.017
+      },
+      {
+        "state": "RO",
+        "orders": 243,
+        "late_pct": 2.88,
+        "avg_delivery_days": 19.37,
+        "avg_score": 4.17,
+        "pct_negative": 11.98,
+        "residual": -0.089
+      }
+    ],
+    "slowest_all_states": [
+      {
+        "state": "RR",
+        "orders": 40,
+        "late_pct": 12.5,
+        "avg_delivery_days": 29.91
+      },
+      {
+        "state": "AP",
+        "orders": 67,
+        "late_pct": 4.48,
+        "avg_delivery_days": 27.19
+      },
+      {
+        "state": "AM",
+        "orders": 145,
+        "late_pct": 4.14,
+        "avg_delivery_days": 26.43
+      },
+      {
+        "state": "AL",
+        "orders": 396,
+        "late_pct": 23.99,
+        "avg_delivery_days": 24.52
+      },
+      {
+        "state": "PA",
+        "orders": 942,
+        "late_pct": 12.42,
+        "avg_delivery_days": 23.76
+      }
+    ],
+    "small_states_under_100": [
+      {
+        "state": "RR",
+        "orders": 40,
+        "avg_delivery_days": 29.91
+      },
+      {
+        "state": "AP",
+        "orders": 67,
+        "avg_delivery_days": 27.19
+      },
+      {
+        "state": "AC",
+        "orders": 80,
+        "avg_delivery_days": 21.04
+      }
+    ]
+  },
+  "independence_check": {
+    "state_ontime_min": 4.148,
+    "state_ontime_max": 4.396,
+    "state_ontime_min_state": "BA",
+    "state_ontime_max_state": "RN",
+    "state_ontime_spread": 0.25,
+    "state_late_min_reliable": 1.94,
+    "state_late_max_reliable": 3.2,
+    "cat_ontime_min": 3.623,
+    "cat_ontime_max": 4.602,
+    "cat_ontime_min_cat": "office_furniture",
+    "cat_ontime_max_cat": "books_general_interest",
+    "cat_ontime_spread": 0.98
+  },
+  "q4_categories": {
+    "category_count": 53,
+    "corr_late_vs_score": -0.1135,
+    "corr_late_vs_score_2dp": -0.11,
+    "slope": -0.0097,
+    "intercept": 4.1692,
+    "worst_5": [
+      {
+        "category": "office_furniture",
+        "items": 1649,
+        "avg_score": 3.52,
+        "late_pct": 8.9,
+        "pct_negative": 25.3,
+        "residual": -0.56
+      },
+      {
+        "category": "fixed_telephony",
+        "items": 247,
+        "avg_score": 3.75,
+        "late_pct": 4.0,
+        "pct_negative": 23.5,
+        "residual": -0.38
+      },
+      {
+        "category": "fashion_male_clothing",
+        "items": 123,
+        "avg_score": 3.78,
+        "late_pct": 4.9,
+        "pct_negative": 24.4,
+        "residual": -0.34
+      },
+      {
+        "category": "audio",
+        "items": 356,
+        "avg_score": 3.83,
+        "late_pct": 12.6,
+        "pct_negative": 21.6,
+        "residual": -0.22
+      },
+      {
+        "category": "home_confort",
+        "items": 427,
+        "avg_score": 3.85,
+        "late_pct": 10.3,
+        "pct_negative": 19.7,
+        "residual": -0.22
+      }
+    ],
+    "best_5": [
+      {
+        "category": "books_general_interest",
+        "items": 532,
+        "avg_score": 4.51,
+        "late_pct": 6.4,
+        "pct_negative": 6.8,
+        "residual": 0.4
+      },
+      {
+        "category": "books_technical",
+        "items": 262,
+        "avg_score": 4.39,
+        "late_pct": 11.1,
+        "pct_negative": 10.3,
+        "residual": 0.33
+      },
+      {
+        "category": "food_drink",
+        "items": 269,
+        "avg_score": 4.36,
+        "late_pct": 6.3,
+        "pct_negative": 6.7,
+        "residual": 0.26
+      },
+      {
+        "category": "luggage_accessories",
+        "items": 1073,
+        "avg_score": 4.35,
+        "late_pct": 5.3,
+        "pct_negative": 8.7,
+        "residual": 0.23
+      },
+      {
+        "category": "fashion_shoes",
+        "items": 252,
+        "avg_score": 4.28,
+        "late_pct": 5.6,
+        "pct_negative": 11.1,
+        "residual": 0.16
+      }
+    ]
+  },
+  "q8_sellers": {
+    "total_sellers": 2941,
+    "sellers_50plus": 455,
+    "sellers_50plus_neg_share_pct": 78.77,
+    "small_sellers_neg_share_pct": 21.23,
+    "worst_seller_id": "7c67e1448b00f6e969d365cea6b010ab",
+    "worst_seller_short": "7c67e144...",
+    "worst_seller_neg_share_pct": 2.45,
+    "sellers_for_25pct_negatives": 21,
+    "problem_sellers_count": 78,
+    "problem_sellers_neg_share_pct": 22.07,
+    "thresholds": {
+      "min_items": 50,
+      "neg_pct_gt": 20.0,
+      "low_late_cut": 8.0,
+      "high_late_cut": 10.0
+    },
+    "action_groups": {
+      "logistics fix": {
+        "sellers": 44,
+        "items": 5941,
+        "negative_share_pct": 10.56,
+        "avg_late_pct": 16.05,
+        "avg_score": 3.51
+      },
+      "mixed": {
+        "sellers": 9,
+        "items": 3969,
+        "negative_share_pct": 6.12,
+        "avg_late_pct": 9.09,
+        "avg_score": 3.71
+      },
+      "quality fix": {
+        "sellers": 25,
+        "items": 3554,
+        "negative_share_pct": 5.39,
+        "avg_late_pct": 4.12,
+        "avg_score": 3.65
+      }
+    },
+    "mixed_sellers": [
+      {
+        "seller_id": "7c67e1448b00f6e969d365cea6b010ab",
+        "seller_short": "7c67e144...",
+        "items": 1347,
+        "avg_score": 3.35,
+        "negative_pct": 29.3,
+        "late_pct": 9.5,
+        "negative_share_pct": 2.45
+      },
+      {
+        "seller_id": "1025f0e2d44d7041d6cf58b6550e0bfa",
+        "seller_short": "1025f0e2...",
+        "items": 1408,
+        "avg_score": 3.86,
+        "negative_pct": 20.1,
+        "late_pct": 9.2,
+        "negative_share_pct": 1.76
+      },
+      {
+        "seller_id": "4c2b230173bb36f9b240f2b8ac11786e",
+        "seller_short": "4c2b2301...",
+        "items": 339,
+        "avg_score": 3.76,
+        "negative_pct": 24.8,
+        "late_pct": 9.1,
+        "negative_share_pct": 0.52
+      },
+      {
+        "seller_id": "7040e82f899a04d1b434b795a43b4617",
+        "seller_short": "7040e82f...",
+        "items": 220,
+        "avg_score": 3.59,
+        "negative_pct": 27.7,
+        "late_pct": 9.1,
+        "negative_share_pct": 0.38
+      },
+      {
+        "seller_id": "d1c281d3ae149232351cd8c8cc885f0d",
+        "seller_short": "d1c281d3...",
+        "items": 237,
+        "avg_score": 3.8,
+        "negative_pct": 22.4,
+        "late_pct": 8.9,
+        "negative_share_pct": 0.33
+      },
+      {
+        "seller_id": "3c7c4a49ec3c6550809089c6a2ca9370",
+        "seller_short": "3c7c4a49...",
+        "items": 158,
+        "avg_score": 3.73,
+        "negative_pct": 26.6,
+        "late_pct": 8.2,
+        "negative_share_pct": 0.26
+      },
+      {
+        "seller_id": "5343d0649eca2a983820bfe93fc4d17e",
+        "seller_short": "5343d064...",
+        "items": 108,
+        "avg_score": 3.64,
+        "negative_pct": 28.7,
+        "late_pct": 9.3,
+        "negative_share_pct": 0.19
+      },
+      {
+        "seller_id": "d05ae8f7a5bd1d2a690a44cd079e4e27",
+        "seller_short": "d05ae8f7...",
+        "items": 79,
+        "avg_score": 3.82,
+        "negative_pct": 22.8,
+        "late_pct": 8.9,
+        "negative_share_pct": 0.11
+      },
+      {
+        "seller_id": "4a3ccda38b2129705f3fb522db62ca31",
+        "seller_short": "4a3ccda3...",
+        "items": 73,
+        "avg_score": 3.81,
+        "negative_pct": 24.7,
+        "late_pct": 9.6,
+        "negative_share_pct": 0.11
+      }
+    ],
+    "office_furniture_deep_dive": {
+      "total_reviewed_items": 1649,
+      "items_in_sellers_20plus": 1516,
+      "top_seller_id": "7c67e1448b00f6e969d365cea6b010ab",
+      "top_seller_short": "7c67e144...",
+      "top_seller_items": 1217,
+      "top_seller_share_of_all_pct": 73.8,
+      "top_seller_share_of_20plus_pct": 80.3,
+      "top_seller_avg_score": 3.39,
+      "top_seller_pct_negative": 27.9,
+      "top_seller_late_pct": 9.3
+    }
+  },
+  "q6_freight": {
+    "quintiles": {
+      "edges": [
+        0.0,
+        0.117,
+        0.187,
+        0.282,
+        0.45,
+        26.235
+      ],
+      "on_time": {
+        "Low": {
+          "avg_score": 4.27,
+          "pct_negative": 10.8,
+          "items": 20121
+        },
+        "Mid-low": {
+          "avg_score": 4.24,
+          "pct_negative": 10.8,
+          "items": 20146
+        },
+        "Mid": {
+          "avg_score": 4.23,
+          "pct_negative": 10.5,
+          "items": 20201
+        },
+        "Mid-high": {
+          "avg_score": 4.18,
+          "pct_negative": 12.2,
+          "items": 20011
+        },
+        "High": {
+          "avg_score": 4.15,
+          "pct_negative": 12.6,
+          "items": 20041
+        }
+      },
+      "late": {
+        "Low": {
+          "avg_score": 2.6,
+          "pct_negative": 53.6,
+          "items": 1686
+        },
+        "Mid-low": {
+          "avg_score": 2.56,
+          "pct_negative": 53.7,
+          "items": 1663
+        },
+        "Mid": {
+          "avg_score": 2.6,
+          "pct_negative": 53.7,
+          "items": 1627
+        },
+        "Mid-high": {
+          "avg_score": 2.51,
+          "pct_negative": 55.2,
+          "items": 1771
+        },
+        "High": {
+          "avg_score": 2.47,
+          "pct_negative": 57.0,
+          "items": 1766
+        }
+      }
+    },
+    "ontime_drop": 0.12,
+    "late_drop": 0.13,
+    "dip_threshold_approx": 0.28
+  },
+  "q7_payments": {
+    "orders_with_payment": 96188,
+    "missing_payment_orders": 0,
+    "shares_pct": {
+      "credit_card": 75.9,
+      "boleto": 19.88,
+      "voucher": 2.68,
+      "debit_card": 1.54
+    },
+    "installments_by_value_quintile": {
+      "edges": [
+        9.59,
+        54.38,
+        85.27,
+        128.42,
+        201.75,
+        13664.08
+      ],
+      "all_methods": {
+        "Low": 1.57,
+        "Mid-low": 2.21,
+        "Mid": 2.81,
+        "Mid-high": 3.32,
+        "High": 4.72
+      },
+      "credit_card_only": {
+        "Low": 1.81,
+        "Mid-low": 2.62,
+        "Mid": 3.36,
+        "Mid-high": 3.94,
+        "High": 5.59
+      }
+    }
+  },
+  "q9_timing": {
+    "total_orders": 96188,
+    "by_weekday": {
+      "Monday": 15660,
+      "Tuesday": 15448,
+      "Wednesday": 15039,
+      "Thursday": 14278,
+      "Friday": 13641,
+      "Saturday": 10511,
+      "Sunday": 11611
+    },
+    "by_hour": {
+      "0": 2317,
+      "1": 1131,
+      "2": 492,
+      "3": 259,
+      "4": 200,
+      "5": 182,
+      "6": 477,
+      "7": 1194,
+      "8": 2895,
+      "9": 4633,
+      "10": 5957,
+      "11": 6366,
+      "12": 5784,
+      "13": 6291,
+      "14": 6367,
+      "15": 6225,
+      "16": 6458,
+      "17": 5944,
+      "18": 5575,
+      "19": 5792,
+      "20": 5996,
+      "21": 6026,
+      "22": 5627,
+      "23": 4000
+    },
+    "top_3_hours": [
+      {
+        "hour": 16,
+        "orders": 6458
+      },
+      {
+        "hour": 14,
+        "orders": 6367
+      },
+      {
+        "hour": 11,
+        "orders": 6366
+      }
+    ],
+    "quiet_3_hours": [
+      {
+        "hour": 5,
+        "orders": 182
+      },
+      {
+        "hour": 4,
+        "orders": 200
+      },
+      {
+        "hour": 3,
+        "orders": 259
+      }
+    ],
+    "mon_vs_sat_pct": 49.0
+  }
+}
