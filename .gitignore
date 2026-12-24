@@ -44,7 +44,3 @@ cleaned_master_*.csv
 # Raw Olist dataset (download from Kaggle: olistbr/brazilian-ecommerce
 # and extract all 9 CSVs into "Brazilian E-Commerce Public Dataset by Olist/")
 Brazilian E-Commerce Public Dataset by Olist/
-
-# Local report-building helper scripts (generated PDF, figures, and metrics.json stay tracked in reports/)
-build_report.py
-pdf_builder.py
