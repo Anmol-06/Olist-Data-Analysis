@@ -735,7 +735,7 @@ def build_pdf_report(metrics, figures_dir, pdf_path):
         "Because baseline performance is strong, the priority is not a blanket delivery overhaul — it is "
         "<b>spike resilience</b>: capacity buffers before peak promotions (Black Friday) and an internal carrier/region "
         "incident review to explain what broke in Feb–Mar 2018 (and why Aug 2018 began rising again). "
-        "Spikes are platform-wide, but AL, MA, PI, CE, and SE show persistently high late rates, which calls for the structural fix in Recommendation 2.",
+        "Alongside these monthly spikes (whose geographic spread was not tested here), AL, MA, PI, CE, and SE show persistently high late rates, which calls for the structural fix in Recommendation 2.",
         styles, bg=SOFT_BLUE, accent=BLUE,
     ))
 
@@ -1029,7 +1029,7 @@ def build_pdf_report(metrics, figures_dir, pdf_path):
          "Lift <code>7c67e144...</code> average score from 3.39 to &ge;3.90 (and negative % below 18%)."],
         ["<b>5. Medium</b><br/>Peak resilience &amp; incident review",
          "Nov 2017 spiked to 14.3% late; Feb–Mar 2018 hit 16.0% and 21.4% with no volume surge; Aug 2018 rose to 10.4%.",
-         "Platform-wide fulfillment network during Q4 peaks &amp; carrier corridors.",
+         "Overall fulfillment network during Q4 peaks &amp; carrier corridors.",
          "Head of Operations &amp; Carrier Relations",
          "Pre-book carrier capacity 6 weeks before Black Friday; run an internal post-mortem on Feb–Mar 2018 using carrier-level logs not present in this dataset.",
          "Keep peak-month late rate under 8% and publish Feb–Mar 2018 root-cause brief within 30 days."],

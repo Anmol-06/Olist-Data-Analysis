@@ -104,16 +104,18 @@ Olist-Data-Analysis/
 │   └── test_pipeline.py                            # pytest suite for validation, errors, shapes, is_late
 ├── olist_analyzer.py                               # Reusable pipeline + parameterized analysis class
 ├── main.py                                         # Quick CLI runner for core pipeline outputs
+├── build_report.py                                 # Reproduces metrics.json, 14 figures, and the PDF
+├── pdf_builder.py                                  # ReportLab layout builder for the 16-page PDF report
 ├── olist-data-analysis.ipynb                       # Full exploratory notebook with notes and TOC
 ├── documentation.md                                # Complete learning cheat sheet & doubts log
 ├── requirements.txt                                # Pinned dependencies
 ├── LICENSE                                         # MIT (code) + CC BY-NC-SA 4.0 note (dataset)
-├── .gitignore                                      # Excludes venv, raw/output CSVs, caches, local scripts
+├── .gitignore                                      # Excludes venv, raw/output CSVs, caches
 ├── .gitattributes                                  # Line-ending normalization rules
 └── README.md
 ```
 
-*(Raw CSVs in `Brazilian E-Commerce Public Dataset by Olist/` and generated CSVs in `outputs/` are excluded from git via `.gitignore`. Local report-builder scripts `build_report.py` and `pdf_builder.py` are also currently listed in `.gitignore` — see "How to Run" below.)*
+*(Raw CSVs in `Brazilian E-Commerce Public Dataset by Olist/` and generated CSVs in `outputs/` are excluded from git via `.gitignore`.)*
 
 ---
 
@@ -146,14 +148,15 @@ Brazilian E-Commerce Public Dataset by Olist/
 
 *(Optional alternative: install `kagglehub` with `pip install kagglehub` and download via Python. `kagglehub` and `adjustText` are already pinned in `requirements.txt`.)*
 
-### 3. Run the pipeline and tests
+### 3. Run the pipeline, rebuild the report, and run tests
 
 ```bash
 python main.py          # Runs OlistAnalyzer end-to-end, saves outputs/, and prints core checks
+python build_report.py  # Recomputes reports/metrics.json, 14 PNG figures, and the 16-page PDF
 pytest                  # Runs validation, error-handling, shape, and is_late tests
 ```
 
-*(If `build_report.py` and `pdf_builder.py` are present locally, `python build_report.py` regenerates `reports/metrics.json`, `reports/figures/*.png`, and `reports/Olist_Delivery_and_Review_Analysis_Report.pdf`. Both scripts are currently git-ignored in `.gitignore`. You can also open `olist-data-analysis.ipynb` to explore every chart, note, and analysis step interactively.)*
+*(You can also open `olist-data-analysis.ipynb` to explore every chart, note, and analysis step interactively.)*
 
 ---
 
